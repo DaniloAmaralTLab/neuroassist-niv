@@ -25,10 +25,10 @@ Scenario: Tier 0 Web Push fires on an open lapse
   And an "EscalationAttempted" audit is recorded for lapse "ep-1" tier "0"
 
 Scenario: SMS fires after the configured delay while the lapse stays open
-  Given caregiver "c1" has phone "+5511999990000" from ACS with consent
+  Given caregiver "c1" has phone "+15555550100" from ACS with consent
   And a detection lapse "ep-1" for patient "p1" has been open for "30" s
   When the escalation sweep runs
-  Then a Tier 1 "sms" attempt to "+5511999990000" is recorded for lapse "ep-1" with status "sent"
+  Then a Tier 1 "sms" attempt to "+15555550100" is recorded for lapse "ep-1" with status "sent"
 
 Scenario: EDGE resolve stops escalation immediately
   Given a detection lapse "ep-1" for patient "p1" has been open for "30" s
@@ -78,7 +78,7 @@ Scenario: An unlinked caregiver cannot read a patient's lapses
 
 Scenario Outline: Each lapse tier targets the linked caregiver at its due time
   Given caregiver "c1" has an active push subscription "sub-c1"
-  And caregiver "c1" has phone "+5511999990000" from ACS with consent
+  And caregiver "c1" has phone "+15555550100" from ACS with consent
   And a detection lapse "ep-1" for patient "p1" has been open for "<elapsed>" s
   When the escalation sweep runs
   Then a Tier <tier> "<channel>" attempt is recorded for lapse "ep-1" and caregiver "c1"
