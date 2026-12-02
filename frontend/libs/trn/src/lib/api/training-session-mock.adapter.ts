@@ -6,7 +6,7 @@ import { TrainingSession, DialogTurnResult } from '../trn.model';
 /** Seed data follows the same wire shape as the HTTP adapter (toSession mapper is not bypassed). */
 const MOCK_SESSION: TrainingSession = {
   id: 'sess-mock-001',
-  patientId: 'pat-marcio',
+  patientId: 'pat-mike',
   status: 'open',
   proposals: [],
   startedAt: new Date().toISOString(),

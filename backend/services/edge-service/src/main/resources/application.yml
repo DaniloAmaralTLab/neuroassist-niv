@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/edge_dev}
     username: ${DB_USER:edge}
-    password: ${DB_PASS:edge_dev_pass}
+    password: ${DB_PASS}
     hikari:
       maximum-pool-size: 10
   security:

@@ -9,11 +9,11 @@ import {
 // Seed data from design-reference/shared/mock-data.ts (patientSessions).
 const MOCK_SESSIONS: PatientSessionWire[] = [
   {
-    id: 'sess-marcio-phone',
-    patientId: 'pat-marcio',
-    deviceId: 'edge-marcio-phone',
+    id: 'sess-mike-phone',
+    patientId: 'pat-mike',
+    deviceId: 'edge-mike-phone',
     status: 'active',
-    provisionedBy: 'cg-jamilly',
+    provisionedBy: 'cg-mike',
     revokedBy: null,
     createdAt: '2026-08-30T09:00:00Z',
     revokedAt: null,
@@ -38,7 +38,7 @@ export class PatientSessionMockAdapter implements PatientSessionPort {
       patientId: req.patientId,
       deviceId: req.deviceId,
       status: 'active',
-      provisionedBy: 'cg-jamilly', // resolved from auth session in production
+      provisionedBy: 'cg-mike', // resolved from auth session in production
       revokedBy: null,
       createdAt: new Date().toISOString(),
       revokedAt: null,

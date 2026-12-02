@@ -2,7 +2,7 @@
 
 > **Date:** 2026-08-30
 > **Status:** accepted
-> **Decision maker:** Danilo Amaral (architect, combined role — see ORG-001 in constraints.md) — **decision closed**, confirmed directly by Danilo Amaral on 2026-08-30.
+> **Decision maker:** Mike (architect, combined role — see ORG-001 in constraints.md) — **decision closed**, confirmed directly by Mike on 2026-08-30.
 > **Based on:** `neuroassist-ai/docs/architecture/frontend/modules/gest/frontend/adr/ADR-007-browser-as-sole-detection-engine.md` (accepted, 2026-08-22) and `ADR-008-estacao-do-paciente-como-dispositivo.md` (proposed, 2026-08-25) — real decisions already in force in the architecture repository, not hypotheses of this amendment.
 
 ---

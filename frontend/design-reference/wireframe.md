@@ -45,7 +45,7 @@ Reused from `ui-concept.md` §2, without adaptation (all remain valid screen by 
 Navigation between: Status (home) · History · Calibration · (Onboarding — visible only to the technical lead role, does not appear for the caregiver in day-to-day use).
 
 #### B. Top bar
-Shows the active patient's name (Márcio Amaral) and the connectivity status of the edge device (online/offline + last sync) — always visible, never hidden in a submenu (Principle 2.6).
+Shows the active patient's name (Mike) and the connectivity status of the edge device (online/offline + last sync) — always visible, never hidden in a submenu (Principle 2.6).
 
 > **(Amendment 3, 2026-08-30, BA draft)** When the active device is the patient's own mobile phone (not the caregiver's fixed machine), the Topbar shows a **"patient mode"** indicator — a simple text badge (e.g., "Patient session · active since Aug 12") next to the connectivity status, without hiding or replacing the existing elements. This indicator only appears when `PatientSession.status = active` for the device in use — TODO[architect]: confirm whether this distinction is resolved in the frontend (same shell, conditional indicator) or whether the patient app is a separate, more restricted shell (CONV/GEST only, no History/Calibration sidebar) — see ADR-012/013.
 
@@ -201,17 +201,17 @@ No AI panel on this screen. The only differentiating element is the full-bleed v
 
 ## 5.1 Purpose
 
-Answer, within 2 seconds of reading, "Is Márcio okay?" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.
+Answer, within 2 seconds of reading, "Is Mike okay?" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.
 
 ## 5.2 Visual structure
 
 ```text
 ┌──────────┬──────────────────────────────────────────────────────┐
-│ Status ● │  Márcio Amaral            🟢 Device online            │
+│ Status ● │  Mike            🟢 Device online            │
 │ History  │──────────────────────────────────────────────────────│
 │Calibration│                                                      │
 │          │            ✓ (large, green)                          │
-│          │         Márcio is okay                               │
+│          │         Mike is okay                               │
 │          │   Last check: 8:12 AM · synced just now              │
 │          │                                                       │
 │          │   [ View today's history ]                           │
@@ -235,7 +235,7 @@ Answer, within 2 seconds of reading, "Is Márcio okay?" — the product's centra
 
 No AI panel. This screen's "differentiating element" is the **calm-by-default state** (green, check icon, sober tone) — a color scheme reserved and never alarming here, even in the case of past events already confirmed during the day. *(Amendment 1)* The last event of the day shows which command was triggered (catalog label, e.g., "water"), not just a binary okay/not-okay state — but the visual treatment (green/calm) only changes to alarm if the command has `urgency=emergency` and is unconfirmed (in that case, Screen 02 takes over the entire screen before the caregiver even navigates here).
 
-**Required states:** empty (no events today — shows only "Márcio is okay" without an events section), loading (StatusCard skeleton), error (failure to fetch status — clear, non-technical message), offline (device offline — amber badge, but the screen does NOT become an alarm; the alarm is reserved exclusively for `HELP_REQUESTED`).
+**Required states:** empty (no events today — shows only "Mike is okay" without an events section), loading (StatusCard skeleton), error (failure to fetch status — clear, non-technical message), offline (device offline — amber badge, but the screen does NOT become an alarm; the alarm is reserved exclusively for `HELP_REQUESTED`).
 
 ---
 
@@ -243,7 +243,7 @@ No AI panel. This screen's "differentiating element" is the **calm-by-default st
 
 ## 5.1 Purpose
 
-Be absolutely unmistakable at the moment Márcio needs help (Principle 2.2) and require explicit human confirmation before returning to the normal state (Principle 2.3). Covers flow 4.2 (the product's core flow). *(Amendment 1)* This screen is **exclusive to `emergency` urgency commands** in the catalog (e.g., "request help") — `routine` commands (e.g., "water") never reach here, they only generate the region E toast (§3.2).
+Be absolutely unmistakable at the moment Mike needs help (Principle 2.2) and require explicit human confirmation before returning to the normal state (Principle 2.3). Covers flow 4.2 (the product's core flow). *(Amendment 1)* This screen is **exclusive to `emergency` urgency commands** in the catalog (e.g., "request help") — `routine` commands (e.g., "water") never reach here, they only generate the region E toast (§3.2).
 
 ## 5.2 Visual structure
 
@@ -252,10 +252,10 @@ Be absolutely unmistakable at the moment Márcio needs help (Principle 2.2) and 
 │                                                                │
 │                    ⚠ (large icon, white on red)                │
 │                                                                │
-│                Márcio needs help                               │
+│                Mike needs help                               │
 │                Gesture detected at 2:32 PM                     │
 │                                                                │
-│           [ Confirm that I attended to Márcio ]                │
+│           [ Confirm that I attended to Mike ]                │
 │                                                                │
 └──────────────────────────────────────────────────────────────┘
 ```
@@ -325,13 +325,13 @@ No AI panel. Differentiator: each history item shows the command label as the fa
 
 ## 5.1 Purpose
 
-Let a non-technical person manage Márcio's **command catalog** (add, edit, remove) and calibrate each one independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from "1 gesture" to "N commands, each with its own calibration".
+Let a non-technical person manage Mike's **command catalog** (add, edit, remove) and calibrate each one independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from "1 gesture" to "N commands, each with its own calibration".
 
 ## 5.2 Visual structure
 
 ```text
 ┌──────────┬──────────────────────────────────────────────────────┐
-│ Status   │  Calibration — Márcio Amaral           [+ New command]│
+│ Status   │  Calibration — Mike           [+ New command]│
 │ History  │──────────────────────────────────────────────────────│
 │Calibration●│  🔴 Help           eyebrow 2x                    [›] │
 │          │     emergency · medium sensitivity                   │
@@ -374,7 +374,7 @@ Let a non-technical person manage Márcio's **command catalog** (add, edit, remo
 ## 5.4 Data — bindings
 - reads: Command[] (all for the active patient)
 - writes: Command (create/edit/remove), fields: label, urgency, primaryPrimitive, secondaryPrimitive, sensitivity
-- mock: commands = Command × 3 — inspired by Márcio's real catalog: "Help" (emergency, eyebrow), "water" (routine, eyebrow + blink 2x), "Frog" (routine, quick + slow blink)
+- mock: commands = Command × 3 — inspired by Mike's real catalog: "Help" (emergency, eyebrow), "water" (routine, eyebrow + blink 2x), "Frog" (routine, quick + slow blink)
 
 ## 5.5 State of the differentiating elements
 
@@ -388,7 +388,7 @@ No AI panel. The "live test" remains the differentiating element — even more i
 
 ## 5.1 Purpose
 
-Initial registration of the tenant, patient and edge device pairing — carried out once by Danilo Amaral (technical lead), not by the caregiver in day-to-day use. Covers flow 4.5.
+Initial registration of the tenant, patient and edge device pairing — carried out once by Mike (technical lead), not by the caregiver in day-to-day use. Covers flow 4.5.
 
 ## 5.2 Visual structure
 
@@ -396,11 +396,11 @@ Initial registration of the tenant, patient and edge device pairing — carried 
 ┌──────────────────────────────────────────────────────────────┐
 │  Initial setup                                               │
 │──────────────────────────────────────────────────────────────│
-│  1. Care unit:            [ Amaral Family             ]       │
-│  2. Patient:              [ Márcio Amaral             ]       │
+│  1. Care unit:            [ Mike's family             ]       │
+│  2. Patient:              [ Mike             ]       │
 │  3. Edge device:          [ Pairing... ● ]                    │
 │  4. First command:        → goes to Screen 04 (catalog)       │
-│  5. Invite caregiver:     [ Jamilly Amaral · email    ]       │
+│  5. Invite caregiver:     [ Mike · email    ]       │
 │                                                                │
 │                    [ Finish setup ]                            │
 └──────────────────────────────────────────────────────────────┘
@@ -481,7 +481,7 @@ Let the caregiver activate the patient's mobile phone as a full edge device (own
 ┌──────────────────────────────────────────────────────────────┐
 │  Activate patient's phone                                    │
 │──────────────────────────────────────────────────────────────│
-│  1. Patient:               [ Márcio Amaral            ]       │
+│  1. Patient:               [ Mike            ]       │
 │  2. Patient's phone:       [ Pairing... ● ]                   │
 │  3. Persistent session:    ⚠ does not expire — revocable at   │
 │                               any time on this screen          │
@@ -489,7 +489,7 @@ Let the caregiver activate the patient's mobile phone as a full edge device (own
 │                    [ Activate patient's phone ]                │
 │──────────────────────────────────────────────────────────────│
 │  Active sessions for this patient:                            │
-│  📱 Márcio's iPhone — active since Aug 30        [ Revoke ]   │
+│  📱 Mike's iPhone — active since Aug 30        [ Revoke ]   │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -529,14 +529,14 @@ Let the caregiver start/follow a conversation with the LLM to propose new catego
 │  Speech tree training                                         │
 │──────────────────────────────────────────────────────────────│
 │  💬 LLM: "Want to add a phrase to ask for water with ice?"    │
-│  💬 Caregiver: "Yes, and one to call Danilo as well"          │
+│  💬 Caregiver: "Yes, and one to call Mike as well"          │
 │──────────────────────────────────────────────────────────────│
 │  Pending proposals                                            │
 │  ┌────────────────────────────────────────────────────────┐  │
 │  │ 💧 "I want water with ice"      [✅ caregiver]           │  │
 │  │    category: I need something   [⏳ patient]    [Edit]   │  │
 │  ├────────────────────────────────────────────────────────┤  │
-│  │ 📞 "Call Danilo"                [⏳ caregiver]           │  │
+│  │ 📞 "Call Mike"                [⏳ caregiver]           │  │
 │  │    category: Speak              [⏳ patient]   [Approve] │  │
 │  └────────────────────────────────────────────────────────┘  │
 │                    [ End training session ]                    │
@@ -616,7 +616,7 @@ No active LLM panel here — the conversation already happened on Screen 08; thi
 > §3.2.B left as a `TODO[architect]` ("same shell with a conditional indicator, or a separate
 > shell?"), now that ADR-011/012/013/014 are all `accepted`.
 
-**Decision (BA/UX, Danilo Amaral):** the patient's mobile phone uses a **separate, more restricted shell**
+**Decision (BA/UX, Mike):** the patient's mobile phone uses a **separate, more restricted shell**
 (`patient-shell.component.ts` in the prototype) when the active device carries an active
 `PatientSession` — not the same shell as the caregiver (§3.1/§3.2.A) with a conditional item.
 

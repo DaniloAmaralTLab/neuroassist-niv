@@ -5,32 +5,32 @@
   },
   "tenants": [
     {
-      "id": "tenant-family-amaral",
-      "name": "Amaral Family",
+      "id": "tenant-family-mike",
+      "name": "Mike's family",
       "type": "family"
     }
   ],
   "caregivers": [
     {
-      "id": "cg-jamilly",
-      "tenantId": "tenant-family-amaral",
-      "name": "Jamilly Amaral",
-      "email": "jamilly.amaral@example.com",
+      "id": "cg-mike",
+      "tenantId": "tenant-family-mike",
+      "name": "Mike",
+      "email": "mike@example.com",
       "role": "caregiver"
     }
   ],
   "patients": [
     {
-      "id": "pat-marcio",
-      "tenantId": "tenant-family-amaral",
-      "name": "Márcio Amaral",
-      "device": "edge-marcio-01"
+      "id": "pat-mike",
+      "tenantId": "tenant-family-mike",
+      "name": "Mike",
+      "device": "edge-mike-01"
     }
   ],
   "devices": [
     {
-      "id": "edge-marcio-01",
-      "patientId": "pat-marcio",
+      "id": "edge-mike-01",
+      "patientId": "pat-mike",
       "status": "online",
       "lastSyncAt": "2026-07-27T17:40:00",
       "version": "1.4.2"
@@ -48,7 +48,7 @@
   "commands": [
     {
       "id": "cmd-help",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "label": "Help",
       "urgency": "emergency",
       "primaryPrimitive": "tg-eyebrow",
@@ -59,7 +59,7 @@
     },
     {
       "id": "cmd-water",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "label": "Water",
       "urgency": "routine",
       "primaryPrimitive": "tg-eyebrow",
@@ -70,7 +70,7 @@
     },
     {
       "id": "cmd-frog",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "label": "Frog",
       "urgency": "routine",
       "primaryPrimitive": "tg-blink-fast",
@@ -83,52 +83,52 @@
   "events": [
     {
       "id": "evt-001",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-help",
       "timestamp": "2026-07-20T08:05:00",
       "confirmedAt": "2026-07-20T08:06:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-002",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-water",
       "timestamp": "2026-07-21T12:40:00",
       "confirmedAt": "2026-07-21T12:41:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-003",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-frog",
       "timestamp": "2026-07-22T19:15:00",
       "confirmedAt": "2026-07-22T19:17:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "false_positive"
     },
     {
       "id": "evt-004",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-help",
       "timestamp": "2026-07-23T07:50:00",
       "confirmedAt": "2026-07-23T07:51:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-005",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-water",
       "timestamp": "2026-07-24T15:22:00",
       "confirmedAt": "2026-07-24T15:23:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-006",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-frog",
       "timestamp": "2026-07-25T09:03:00",
       "confirmedAt": null,
@@ -137,25 +137,25 @@
     },
     {
       "id": "evt-007",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-water",
       "timestamp": "2026-07-26T20:11:00",
       "confirmedAt": "2026-07-26T20:12:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-008",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-help",
       "timestamp": "2026-07-27T08:12:00",
       "confirmedAt": "2026-07-27T08:13:00",
-      "confirmedBy": "cg-jamilly",
+      "confirmedBy": "cg-mike",
       "feedback": "real"
     },
     {
       "id": "evt-009",
-      "patientId": "pat-marcio",
+      "patientId": "pat-mike",
       "command": "cmd-help",
       "timestamp": "2026-07-27T14:32:00",
       "confirmedAt": null,

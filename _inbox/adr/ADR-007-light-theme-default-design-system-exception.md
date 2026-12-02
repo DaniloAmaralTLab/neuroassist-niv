@@ -2,7 +2,7 @@
 
 > **Date:** 2026-07-27
 > **Status:** draft (BA)
-> **Decider:** Danilo Amaral (technical lead)
+> **Decider:** Mike (technical lead)
 
 ---
 
@@ -42,7 +42,7 @@ Chosen: **Option 1 — light theme as default, documented as an exception in the
 
 ## Rationale
 
-UI Concept §5 (sober/calm color palette) and the real persona (Jamilly Amaral, a home caregiver with no technical-dashboard-user profile).
+UI Concept §5 (sober/calm color palette) and the real persona (Mike, a home caregiver with no technical-dashboard-user profile).
 
 ---
 

@@ -61,7 +61,7 @@ export class AlarmComponent {
   private readonly commandsFacade = inject(CommandsFacade);
   private readonly caregiversFacade = inject(CaregiversFacade);
   protected readonly hour = hour;
-  protected readonly patientName = 'Márcio Amaral';
+  protected readonly patientName = 'Mike';
 
   /** Id of the event confirmed in this session — only exists to give immediate feedback after
    * clicking "Confirm"; it does not persist as screen state on a new visit. */
@@ -88,7 +88,7 @@ export class AlarmComponent {
   }
 
   /** Event.confirmedBy holds the Caregiver id (same convention as the historical mock,
-   * e.g. 'cg-jamilly') — resolves to the display name. */
+   * e.g. 'cg-mike') — resolves to the display name. */
   protected nameOfCaregiver(id: string): string {
     return this.caregiversFacade.items().find(c => c.id === id)?.name ?? 'you';
   }

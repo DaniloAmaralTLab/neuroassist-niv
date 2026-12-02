@@ -6,15 +6,15 @@ wireframe-ref: §5.1–5.5 | component: OnboardingComponent | route: /onboarding
 > `../../mock-data.json`. Do not go back to the wireframe. DISPOSABLE (regenerates with --force).
 
 ## Objective
-Initial registration of the tenant, patient and edge device pairing — carried out once by Danilo Amaral (technical lead), not by the caregiver day to day. Covers flow 4.5.
+Initial registration of the tenant, patient and edge device pairing — carried out once by Mike (technical lead), not by the caregiver day to day. Covers flow 4.5.
 
 ## Regions / layout (best-effort from §5.2)
 - Initial setup
-- 1. Care unit: [ Amaral Family ]
-- 2. Patient: [ Márcio Amaral ]
+- 1. Care unit: [ Mike's family ]
+- 2. Patient: [ Mike ]
 - 3. Edge device: [ Pairing... ● ]
 - 4. First command: → goes to Screen 04 (catalog)
-- 5. Invite caregiver: [ Jamilly Amaral email ]
+- 5. Invite caregiver: [ Mike email ]
 - [ Finish setup ]
 
 ## Components

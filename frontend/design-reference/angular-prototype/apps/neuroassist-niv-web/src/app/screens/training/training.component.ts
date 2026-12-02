@@ -18,9 +18,9 @@ import { Locale, SpeechTreeNode } from '../../shared/data-model';
 interface Message { de: 'llm' | 'caregiver'; text: string; }
 
 const SCRIPT_LLM: Message[] = [
-  { de: 'llm', text: 'Hello! Let\'s review new phrases for Márcio\'s speech tree. Would you like to add anything today?' },
-  { de: 'caregiver', text: 'Yes — one to ask for water with ice, and another to call Danilo.' },
-  { de: 'llm', text: 'Done. I prepared the two proposals below. Review and approve whatever makes sense — Márcio confirms his side later, on his mobile phone.' },
+  { de: 'llm', text: 'Hello! Let\'s review new phrases for Mike\'s speech tree. Would you like to add anything today?' },
+  { de: 'caregiver', text: 'Yes — one to ask for water with ice, and another to call Mike.' },
+  { de: 'llm', text: 'Done. I prepared the two proposals below. Review and approve whatever makes sense — Mike confirms his side later, on his mobile phone.' },
 ];
 
 @Component({
@@ -32,7 +32,7 @@ const SCRIPT_LLM: Message[] = [
       <header class="mb-2 flex items-center justify-between">
         <div>
           <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Speech tree training</h1>
-          <p class="mt-1 text-sm text-ink-soft">Led by the caregiver — Márcio confirms his side later, on his mobile phone.</p>
+          <p class="mt-1 text-sm text-ink-soft">Led by the caregiver — Mike confirms his side later, on his mobile phone.</p>
         </div>
         <app-ds-badge tone="pu">
           <span class="material-symbols-outlined text-[14px]">auto_awesome</span>
@@ -181,7 +181,7 @@ export class TrainingComponent {
 
   protected addManual(): void {
     if (!this.newTextEn()) return;
-    this.facade.propose('pat-marcio', 'node-cat-conversation', this.newTextEn());
+    this.facade.propose('pat-mike', 'node-cat-conversation', this.newTextEn());
     this.newTextEn.set('');
   }
 

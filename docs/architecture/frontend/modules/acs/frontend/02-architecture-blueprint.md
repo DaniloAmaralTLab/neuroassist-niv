@@ -28,7 +28,7 @@ No third-party widgets are embedded in ACS.
 ```
 Caregiver → Patient Device Activation
   ┌───────────────────────────────────────────────────────┐
-  │ Patient: Márcio Amaral            🟢 Device online      │
+  │ Patient: Mike            🟢 Device online      │
   │ Active sessions for this patient:                       │
   │   (none yet)                                            │
   │ ⚠ A persistent session does NOT expire — revocable      │
@@ -39,7 +39,7 @@ Caregiver → Patient Device Activation
   POST provision → acs-service → new PatientSession(active)
         ▼
   ┌───────────────────────────────────────────────────────┐
-  │ 📱 Márcio's phone — active since Nov 19   [ Revoke ]    │
+  │ 📱 Mike's phone — active since Nov 19   [ Revoke ]    │
   └───────────────────────────────────────────────────────┘
 ```
 

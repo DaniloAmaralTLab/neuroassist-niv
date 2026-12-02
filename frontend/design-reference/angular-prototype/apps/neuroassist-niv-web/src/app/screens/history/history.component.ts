@@ -35,7 +35,7 @@ function hour(iso: string): string {
       <header class="mb-7 flex items-center justify-between">
         <div>
           <h1 class="font-display text-2xl font-bold tracking-tight text-ink">History</h1>
-          <p class="mt-1 text-sm text-ink-soft">Events recorded by Márcio Amaral's device.</p>
+          <p class="mt-1 text-sm text-ink-soft">Events recorded by Mike's device.</p>
         </div>
         <div class="inline-flex rounded-xl bg-surface-2 p-1">
           @for (p of periodos; track p) {

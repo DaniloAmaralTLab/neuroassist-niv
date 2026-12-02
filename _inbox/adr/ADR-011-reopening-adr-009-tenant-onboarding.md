@@ -2,7 +2,7 @@
 
 > **Date:** 2026-08-30 (updated 2026-08-30 after verification against the real repository)
 > **Status:** draft (BA) — **already independently confirmed by the architect on 2026-08-24, before this briefing existed**
-> **Decider:** Danilo Amaral (technical lead) — this record formalizes an already-made decision, it does not ask for a new one
+> **Decider:** Mike (technical lead) — this record formalizes an already-made decision, it does not ask for a new one
 > **Reopens:** `neuroassist-ai/docs/architecture/backend/adr/ADR-009-tenant-onboarding-authority.md` — **Status: Accepted, 2026-08-23, already implemented in real code** (`acs-service`, service client `platform-ops`). This is not a reopening of a role decision — it is a reassessment of a decision already in production.
 >
 > **✅ RESOLVED — verified in `neuroassist-ai/docs/operacao/fluxo-e-perfis.md` §7 (table "Decisions made on 2026-08-24"):** "Does creating a clinic need a screen? **Yes**, for the platform admin" — decided by keeping `platform-ops` as the sole authority (service client, `tenantless: true`), **without creating a human `PLATFORM_ADMIN` role**. The 4 canonical roles confirmed in the same document (`platform-ops` as a service client, `CLINIC_COORDINATOR`, `CAREGIVER`, `PATIENT_SUPPORT`) do not include `PLATFORM_ADMIN`. This is exactly Option 1 recommended below. The pending item is no longer "which option to choose" — it is only building the screen (marked `🔲 to be built` in the same document, §7/§8).

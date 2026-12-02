@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // EDGE e2e — device-lifecycle.feature (unpair / deactivate / reactivate / revoke).
 // All destructive actions are behind an explicit confirm (SPEC-04 §4).
 
-const PATIENT_ID = 'pat-marcio';
+const PATIENT_ID = 'pat-mike';
 const DEVICE_ROUTE = `/patients/${PATIENT_ID}/device`;
 
 test.describe('EDGE — device lifecycle actions', () => {

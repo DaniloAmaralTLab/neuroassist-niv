@@ -35,16 +35,16 @@ patient gesture (GEST)
 +--------------------------------------------------+
 |  (full-bleed --color-alarm)                      |
 |            emergency_home (icon)                 |
-|        Márcio needs help                         |
+|        Mike needs help                         |
 |        "Help"  (command label)                   |
 |        Gesture detected at 14:32                 |
-|   [ Confirm I attended to Márcio ]  <-- only act |
+|   [ Confirm I attended to Mike ]  <-- only act |
 +--------------------------------------------------+
    -> caregiver clicks Confirm  (guard evnt.event.confirm)
       -> POST acknowledge -> confirmedAt/confirmedBy/feedback='real'
          -> evnt-service audits to HIST
             -> projection: no active emergency
-               -> "Attendance confirmed at 14:33 by Jamilly" (session feedback)
+               -> "Attendance confirmed at 14:33 by Mike" (session feedback)
                   -> return to normal (Home)
 ```
 

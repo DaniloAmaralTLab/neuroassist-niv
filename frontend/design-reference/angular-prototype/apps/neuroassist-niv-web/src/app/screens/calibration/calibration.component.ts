@@ -11,7 +11,7 @@ import { DsKpiComponent } from '../../ui/ds-kpi.component';
 // Contract: .build-plans/calibration.plan.md  (the implementer reads ONLY the build-plan)
 // Wireframe ref: §5.1–5.5 — Calibration (Amendment 1 — command catalog; Amendment 2 —
 // extensible gesture-type catalog, no longer closed to 6 values)
-// Goal: manage Márcio's command catalog (add/edit/remove) and
+// Goal: manage Mike's command catalog (add/edit/remove) and
 // calibrate each one independently — gesture (simple or compound), sensitivity,
 // urgency (Principle 2.4). The caregiver/operator can register a new gesture TYPE
 // (e.g. "Lip reading") right here — see TODO[architect] in Framing §6.1/§9.3:
@@ -47,7 +47,7 @@ interface CommandForm {
     <div class="mx-auto max-w-6xl p-8">
       <header class="mb-7 flex items-center justify-between">
         <div>
-          <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Calibration — Márcio Amaral</h1>
+          <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Calibration — Mike</h1>
           <p class="mt-1 text-sm text-ink-soft">Command catalog: each gesture mapped to a need, calibrated individually.</p>
         </div>
         @if (!editando()) {
@@ -298,7 +298,7 @@ interface CommandForm {
                 }
               </div>
               <p class="mt-3 text-xs text-ink-soft">
-                Each command is a gesture (simple or combined) mapped to a specific need of Márcio's.
+                Each command is a gesture (simple or combined) mapped to a specific need of Mike's.
                 The label is the word the family already uses. The gesture-type catalog is extensible — new types
                 can be registered right in the command editor.
               </p>

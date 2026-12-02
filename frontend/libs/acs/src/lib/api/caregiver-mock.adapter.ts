@@ -9,15 +9,15 @@ import {
 
 // Seed data from design-reference/shared/mock-data.ts (ACS slice).
 const MOCK_CAREGIVER: CaregiverWire = {
-  id: 'cg-jamilly',
-  tenantId: 'tenant-family-amaral',
-  username: 'jamilly.amaral',
+  id: 'cg-mike',
+  tenantId: 'tenant-family-mike',
+  username: 'mike',
   role: 'caregiver',
   status: 'active',
 };
 
 const MOCK_LINKS: PatientLinkWire[] = [
-  { id: 'link-jamilly-marcio', caregiverId: 'cg-jamilly', patientId: 'pat-marcio' },
+  { id: 'link-mike-mike', caregiverId: 'cg-mike', patientId: 'pat-mike' },
 ];
 
 @Injectable()
@@ -32,7 +32,7 @@ export class CaregiverMockAdapter implements CaregiverPort {
   register(req: RegisterCaregiverRequest): Observable<CaregiverWire> {
     const newCaregiver: CaregiverWire = {
       id: `cg-${Date.now()}`,
-      tenantId: 'tenant-family-amaral',
+      tenantId: 'tenant-family-mike',
       username: req.username,
       role: req.role,
       status: 'active',

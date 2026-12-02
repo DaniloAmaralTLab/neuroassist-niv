@@ -11,15 +11,15 @@ import {
 // version is intentionally absent — G-EDGE-2: no BE field exists.
 
 const MOCK_DEVICE: EdgeDeviceWire = {
-  id: 'dev-marcio-station',
-  tenantId: 'tenant-family-amaral',
-  patientId: 'pat-marcio',
+  id: 'dev-mike-station',
+  tenantId: 'tenant-family-mike',
+  patientId: 'pat-mike',
   lifecycleState: 'paired',
   connectivity: 'online',
   lastHeartbeatAt: new Date(Date.now() - 3 * 60 * 1000).toISOString(), // 3 min ago
   pairedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-  enrolledBy: 'cg-jamilly',
-  credentialId: 'cred-dev-marcio',
+  enrolledBy: 'cg-mike',
+  credentialId: 'cred-dev-mike',
   catalogFetchedAt: new Date(Date.now() - 3 * 60 * 1000).toISOString(),
   createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
   updatedAt: new Date(Date.now() - 3 * 60 * 1000).toISOString(),
@@ -32,13 +32,13 @@ export class EdgeDeviceMockAdapter implements EdgeDevicePort {
   enroll(patientId: string): Observable<EnrollResultWire> {
     const result: EnrollResultWire = {
       id: `dev-${Date.now()}`,
-      tenantId: 'tenant-family-amaral',
+      tenantId: 'tenant-family-mike',
       patientId,
       lifecycleState: 'awaiting_claim',
       connectivity: null,
       pairingCode: 'MOCK-1234',
       pairingCodeExpiresAt: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
-      enrolledBy: 'cg-jamilly',
+      enrolledBy: 'cg-mike',
       createdAt: new Date().toISOString(),
     };
     // Add a mock device in awaiting_claim state

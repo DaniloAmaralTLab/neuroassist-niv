@@ -177,10 +177,10 @@ export class AlarmPageComponent implements OnInit, OnDestroy {
   readonly acknowledgedVm = this.facade.acknowledgedVm;
 
   ngOnInit(): void {
-    // Start monitoring if not already running (pilot: pat-marcio).
+    // Start monitoring if not already running (pilot: pat-mike).
     // In the full impl, patient ids come from the session / ACS link (FE-EVNT-010).
     // TODO[FE-EVNT-010]: inject CaregiverFacade and start monitoring with linked patient ids.
-    this.facade.startMonitoring(['pat-marcio']);
+    this.facade.startMonitoring(['pat-mike']);
     // canConfirm: evnt.event.confirm authority — set via canConfirmEventGuard (SPEC-01 §1)
     // TODO[FE-EVNT-004]: wire canConfirm from AccessDecisionService.can('evnt.event.confirm')
     this.facade.setCanConfirm(true); // stub — replace with real guard signal

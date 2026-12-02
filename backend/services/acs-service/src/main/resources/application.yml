@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/acs_dev}
     username: ${DB_USER:acs}
-    password: ${DB_PASS:acs_dev_pass}
+    password: ${DB_PASS}
     hikari:
       maximum-pool-size: 10
   security:

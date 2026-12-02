@@ -30,7 +30,7 @@ No third-party widgets are embedded in PAT.
 ### Golden path A — Add and calibrate a command (promoted Calibration screen)
 
 ```
-Caregiver → Command catalog (Márcio Amaral)        [ New command ]
+Caregiver → Command catalog (Mike)        [ New command ]
   ┌──────────────────────────────────────────────────────────────┐
   │ 🔴 "Help"   emergency · eyebrow raise 2x · sensitivity medium  │
   │ 🔵 "Water"  routine   · blink 2x          · sensitivity high   │

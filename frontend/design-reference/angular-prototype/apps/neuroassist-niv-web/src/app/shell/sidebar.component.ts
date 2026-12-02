@@ -52,7 +52,7 @@ const SETUP_ITEMS: NavItem[] = [
       <div class="flex flex-shrink-0 items-center gap-3 border-t border-sidebar-line p-4">
         <div class="grid size-8 place-items-center rounded-full bg-sidebar-accent/15 text-xs font-bold text-sidebar-accent">JA</div>
         <div class="min-w-0 leading-tight">
-          <div class="truncate text-xs font-semibold text-sidebar-ink">Jamilly Amaral</div>
+          <div class="truncate text-xs font-semibold text-sidebar-ink">Mike</div>
           <div class="truncate text-[11px] text-sidebar-muted">Caregiver</div>
         </div>
       </div>

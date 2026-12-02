@@ -23,7 +23,7 @@ import { Proposal } from '../trn.model';
 // connecting to the real Port/Facade layer instead of the scripted mock.
 
 /** MOCK patient id — replace with real session context from ACS once wired (FE-TRN-029). */
-const MOCK_PATIENT_ID = 'pat-marcio';
+const MOCK_PATIENT_ID = 'pat-mike';
 
 @Component({
   selector: 'trn-training-session-page',
