@@ -6,10 +6,10 @@ wireframe-ref: §5.1–5.5 | component: CalibrationComponent | route: /calibrati
 > `../../mock-data.json`. Do not go back to the wireframe. DISPOSABLE (regenerates with --force).
 
 ## Objective
-Allow a non-technical person to manage Márcio's **command catalog** (add, edit, remove) and calibrate each command independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from "1 gesture" to "N commands, each with its own cal
+Allow a non-technical person to manage Mike's **command catalog** (add, edit, remove) and calibrate each command independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from "1 gesture" to "N commands, each with its own cal
 
 ## Regions / layout (best-effort from §5.2)
-- Status Calibration — Márcio Amaral [ New command]
+- Status Calibration — Mike [ New command]
 - History
 - Calibration● 🔴 Help eyebrow 2x [›]
 - emergency medium sensitivity

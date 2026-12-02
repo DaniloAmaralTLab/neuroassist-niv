@@ -2,7 +2,7 @@
 
 > **Date:** 2026-08-30 (promoted to `accepted` on 2026-08-30)
 > **Status:** accepted
-> **Decision maker:** Danilo Amaral (architect, combined role — see ORG-001 in constraints.md) — **decision closed**, confirmed directly by Danilo Amaral: Option 1 (new `CONV` module).
+> **Decision maker:** Mike (architect, combined role — see ORG-001 in constraints.md) — **decision closed**, confirmed directly by Mike: Option 1 (new `CONV` module).
 
 ---
 

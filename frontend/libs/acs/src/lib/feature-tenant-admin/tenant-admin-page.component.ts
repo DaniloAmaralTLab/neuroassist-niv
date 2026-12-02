@@ -28,7 +28,7 @@ import { TenantType } from '../api/tenant-admin.port';
             <input
               class="h-9 w-full rounded-md border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none"
               [(ngModel)]="name"
-              placeholder="e.g. Amaral Family"
+              placeholder="e.g. Mike's family"
               type="text"
             />
           </div>

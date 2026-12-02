@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/conv_dev}
     username: ${DB_USER:conv}
-    password: ${DB_PASS:conv_dev_pass}
+    password: ${DB_PASS}
     hikari:
       maximum-pool-size: 10
   security:

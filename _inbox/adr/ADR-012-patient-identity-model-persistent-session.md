@@ -2,7 +2,7 @@
 
 > **Date:** 2026-08-30 (promoted to `accepted` on 2026-08-30)
 > **Status:** accepted
-> **Decider:** Danilo Amaral (architect, combined role — see ORG-001 in constraints.md) — **decision closed**: Option C (new actor "Patient with session" in `acs-service`).
+> **Decider:** Mike (architect, combined role — see ORG-001 in constraints.md) — **decision closed**: Option C (new actor "Patient with session" in `acs-service`).
 
 ---
 
@@ -46,7 +46,7 @@ A fourth type of identity in `acs-service`, specific to the patient-with-session
 
 ## Decision
 
-**Closed on 2026-08-30 by Danilo Amaral: Option C.** Introduce a fourth type of identity in `acs-service` — "Patient with session" — distinct from caregiver and from edge device, with its own lifecycle: provisioned by the caregiver, no expiration, revocable by the caregiver at any time. It is the semantically correct option (the actor that acts is the patient, not the caregiver "in disguise" nor a generic device token) and the one that gives granular RBAC from the start — the patient's app is born with authority only over CONV/GEST, inheriting nothing from the caregiver (Option B) nor mixing person identity with service identity (Option A).
+**Closed on 2026-08-30 by Mike: Option C.** Introduce a fourth type of identity in `acs-service` — "Patient with session" — distinct from caregiver and from edge device, with its own lifecycle: provisioned by the caregiver, no expiration, revocable by the caregiver at any time. It is the semantically correct option (the actor that acts is the patient, not the caregiver "in disguise" nor a generic device token) and the one that gives granular RBAC from the start — the patient's app is born with authority only over CONV/GEST, inheriting nothing from the caregiver (Option B) nor mixing person identity with service identity (Option A).
 
 ## Rationale
 

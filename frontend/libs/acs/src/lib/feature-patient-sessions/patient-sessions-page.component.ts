@@ -186,7 +186,7 @@ export class PatientSessionsPageComponent implements OnInit {
   protected activateSession(): void {
     if (this.pairing() !== 'paired' || !this.pendingDeviceId) return;
     // TODO[FE-ACS-005]: read patientId from route param.
-    const patientId = 'pat-marcio'; // placeholder until route is wired
+    const patientId = 'pat-mike'; // placeholder until route is wired
     this.facade.provision({ patientId, deviceId: this.pendingDeviceId });
   }
 

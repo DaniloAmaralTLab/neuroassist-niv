@@ -3,7 +3,7 @@
 > **Date:** 2026-11-19 (supersedes the 2026-08-31 decision, Amendment 4, "Internationalization (EN/PT)")
 > **Status:** accepted
 > **Supersedes:** the original bilingual EN+PT decision (summarized under Context/History)
-> **Decision maker:** Danilo Amaral (architect, combined role — see ORG-001 in constraints.md) — user-approved on 2026-11-19.
+> **Decision maker:** Mike (architect, combined role — see ORG-001 in constraints.md) — user-approved on 2026-11-19.
 
 ---
 

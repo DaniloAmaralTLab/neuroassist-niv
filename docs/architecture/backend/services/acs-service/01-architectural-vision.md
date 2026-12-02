@@ -46,12 +46,11 @@ exactly this.
 
 - **Family Caregiver** (`CAREGIVER`) — primary. Logs in with username/password,
   receives a JWT, manages the patient link, and provisions/revokes the patient's
-  session. Pilot: Jamilly Amaral, in a home environment.
+  session. Example persona (synthetic): Mike.
 - **Clinic Coordinator** (`CLINIC_COORDINATOR`) — secondary (institutional
   expansion). Top role **within** a tenant; manages caregivers of that tenant.
 - **Patient with session** (`PatientSession` actor, ADR-012) — operates CONV/GEST
-  only; has no login of their own and inherits no caregiver authority. Pilot: Márcio
-  Amaral.
+  only; has no login of their own and inherits no caregiver authority. Example persona (synthetic): Mike.
 - **Platform operator** (`platform-ops`, service client, tenantless) — onboards
   tenants. Not a human application role (ADR-011); whoever controls the deployment
   host is trusted by topology.

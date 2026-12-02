@@ -2,7 +2,7 @@
 
 > **Date:** 2026-07-27
 > **Status:** draft (BA)
-> **Decider:** Danilo Amaral (technical lead)
+> **Decider:** Mike (technical lead)
 
 ---
 

@@ -22,7 +22,7 @@ function contentActive(en: string, audioSlug?: string): SpeechTreeNode['content'
   };
 }
 
-const MOCK_PATIENT_ID = 'pat-marcio';
+const MOCK_PATIENT_ID = 'pat-mike';
 
 const MOCK_NODES: SpeechTreeNode[] = [
   // Root categories
@@ -49,8 +49,8 @@ const MOCK_NODES: SpeechTreeNode[] = [
     content: { en: { text: 'I want water with ice', audioRef: null, caregiverConfirmed: true, patientConfirmed: false } },
   },
   {
-    id: 'node-phrase-call-danilo', patientId: MOCK_PATIENT_ID, parentId: 'node-cat-conversation', type: 'phrase', order: 4, engineFeatureRef: null, proposedByTraining: true,
-    content: { en: { text: 'Call Danilo', audioRef: null, caregiverConfirmed: false, patientConfirmed: false } },
+    id: 'node-phrase-call-mike', patientId: MOCK_PATIENT_ID, parentId: 'node-cat-conversation', type: 'phrase', order: 4, engineFeatureRef: null, proposedByTraining: true,
+    content: { en: { text: 'Call Mike', audioRef: null, caregiverConfirmed: false, patientConfirmed: false } },
   },
 ];
 

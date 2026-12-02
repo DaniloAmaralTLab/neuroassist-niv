@@ -28,7 +28,7 @@ function iso(offset: number): string {
 /** Active unconfirmed emergency (evt-009 equivalent) — the seed for the alarm screen. */
 const ACTIVE_ALARM: AlarmEventWire = {
   id: 'evt-009',
-  patientId: 'pat-marcio',
+  patientId: 'pat-mike',
   commandId: 'cmd-help',
   commandLabel: 'Help',
   urgency: 'emergency',
@@ -101,7 +101,7 @@ export class EventMockAdapter implements EventPort {
     const updated: AlarmEventWire = {
       ...alarm,
       confirmedAt,
-      confirmedBy: 'cg-jamilly',
+      confirmedBy: 'cg-mike',
       feedback: 'real',
     };
     mockAlarms.set(eventId, updated);
@@ -109,7 +109,7 @@ export class EventMockAdapter implements EventPort {
       id: eventId,
       urgency: 'emergency',
       confirmedAt,
-      confirmedBy: 'cg-jamilly',
+      confirmedBy: 'cg-mike',
       feedback: 'real',
     } as ConfirmationResultWire).pipe(delay(300));
   }
@@ -130,7 +130,7 @@ export class EventMockAdapter implements EventPort {
         {
           tier: 0,
           channel: 'web_push',
-          caregiverId: 'cg-jamilly',
+          caregiverId: 'cg-mike',
           target: 'sub:chrome-…',           // already masked
           status: 'sent',
           attemptedAt: new Date().toISOString(),
@@ -138,7 +138,7 @@ export class EventMockAdapter implements EventPort {
         {
           tier: 1,
           channel: 'sms',
-          caregiverId: 'cg-jamilly',
+          caregiverId: 'cg-mike',
           target: '+55•••••1234',            // masked — INT-EVNT-ACS-001 not yet closed
           status: 'failed',
           errorReason: 'no-contact',

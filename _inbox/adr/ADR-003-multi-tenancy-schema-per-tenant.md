@@ -2,13 +2,13 @@
 
 > **Date:** 2026-07-27
 > **Status:** draft (BA)
-> **Decider:** Danilo Amaral (technical lead)
+> **Decider:** Mike (technical lead)
 
 ---
 
 ## Context
 
-The framework standardizes schema-per-tenant for multi-tenant isolation. The MVP has a single active tenant (the Amaral family), with no institutional customer.
+The framework standardizes schema-per-tenant for multi-tenant isolation. The MVP has a single active tenant (the Mike's family), with no institutional customer.
 
 ---
 

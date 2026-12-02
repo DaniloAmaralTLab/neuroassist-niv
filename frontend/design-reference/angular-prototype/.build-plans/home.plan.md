@@ -6,14 +6,14 @@ wireframe-ref: §5.1–5.5 | component: HomeComponent | route: /home | ai-drawer
 > `../../mock-data.json`. Do not go back to the wireframe. DISPOSABLE (regenerates with --force).
 
 ## Objective
-Answer, within 2 seconds of reading, "Is Márcio okay?" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.
+Answer, within 2 seconds of reading, "Is Mike okay?" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.
 
 ## Regions / layout (best-effort from §5.2)
-- Status ● Márcio Amaral 🟢 Device online
+- Status ● Mike 🟢 Device online
 - History
 - Calibration
 - ✓ (large, green)
-- Márcio is okay
+- Mike is okay
 - Last check: 08h12 synced just now
 - [ See today's history ]
 

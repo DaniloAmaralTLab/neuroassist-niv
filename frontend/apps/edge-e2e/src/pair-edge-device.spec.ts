@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // EDGE e2e — pair-edge-device.feature (5 scenarios from docs/architecture/frontend/modules/edge/frontend/e2e/)
 // Registered by /fe-architect-promote neuroassist-niv EDGE.
 
-const PATIENT_ID = 'pat-marcio';
+const PATIENT_ID = 'pat-mike';
 const DEVICE_ROUTE = `/patients/${PATIENT_ID}/device`;
 const PAIR_ROUTE = `/patients/${PATIENT_ID}/device/pair`;
 

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 // Routes: /patients/:patientId/device and /patients/:patientId/device/pair
 // Guards: authGuard, canReadDeviceGuard, canPairDeviceGuard (stub-phase: allow).
 
-const PATIENT_ID = 'pat-marcio';
+const PATIENT_ID = 'pat-mike';
 
 test.describe('EDGE — navigation', () => {
   test('navigates to /patients/:patientId/device', async ({ page }) => {

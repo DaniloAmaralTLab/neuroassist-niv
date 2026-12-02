@@ -9,7 +9,7 @@ import { DsBadgeComponent } from '../../ui/ds-badge.component';
 
 // Contract: .build-plans/home.plan.md  (the implementer reads ONLY the build-plan)
 // Wireframe ref: §5.1–5.5 — Home
-// Goal: answer, within 2 seconds of reading, "Is Márcio OK?" (Principle 2.1).
+// Goal: answer, within 2 seconds of reading, "Is Mike OK?" (Principle 2.1).
 // (Amendment 1) shows which catalog command was triggered, not just a binary state.
 // Inline AI: no side panel (wireframe §3.1) — the advisory suggestion appears as a card
 // inside the screen itself, with Confirm/Ignore, and never executes on its own.
@@ -41,7 +41,7 @@ function dateTime(iso: string): string {
       } @else {
         <header class="mb-7 flex items-center justify-between">
           <div>
-            <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Hello, Jamilly</h1>
+            <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Hello, Mike</h1>
             <p class="mt-1 text-sm text-ink-soft">This is {{ patient()!.name }}'s status right now.</p>
           </div>
           @if (device(); as dev) {

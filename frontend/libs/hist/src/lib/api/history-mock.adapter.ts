@@ -54,7 +54,7 @@ const MOCK_ENTRIES: HistoryEntryWire[] = [
     commandId: 'cmd-help',
     commandLabel: 'Help',
     urgency: 'emergency',
-    confirmation: { confirmedAt: iso(-3.95), confirmedBy: 'cg-jamilly' },
+    confirmation: { confirmedAt: iso(-3.95), confirmedBy: 'cg-mike' },
     outcome: 'real',
   },
   // evt-007: routine Water — yesterday
@@ -71,7 +71,7 @@ const MOCK_ENTRIES: HistoryEntryWire[] = [
     commandId: 'cmd-water',
     commandLabel: 'Water',
     urgency: 'routine',
-    confirmation: { confirmedAt: iso(-19.9), confirmedBy: 'cg-jamilly' },
+    confirmation: { confirmedAt: iso(-19.9), confirmedBy: 'cg-mike' },
     outcome: 'real',
   },
   // evt-006: false positive, 2 days ago
@@ -111,7 +111,7 @@ const MOCK_ENTRIES: HistoryEntryWire[] = [
     kind: 'DetectionLapseStarted',
     source: 'edge-service',
     subjectType: 'edge-device',
-    subjectId: 'edge-marcio-01',
+    subjectId: 'edge-mike-01',
     occurredAt: iso(-6),
     title: 'Detection lapse started',
     detail: 'Edge device lost camera access — monitoring paused',
@@ -131,7 +131,7 @@ const MOCK_ENTRIES: HistoryEntryWire[] = [
     commandId: 'cmd-water',
     commandLabel: 'Water',
     urgency: 'routine',
-    confirmation: { confirmedAt: iso(-74.9), confirmedBy: 'cg-jamilly' },
+    confirmation: { confirmedAt: iso(-74.9), confirmedBy: 'cg-mike' },
     outcome: 'real',
   },
 ];

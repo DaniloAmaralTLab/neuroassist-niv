@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: pat_dev
       POSTGRES_USER: pat
-      POSTGRES_PASSWORD: pat_dev_pass
+      POSTGRES_PASSWORD: ${DB_PASS:?set DB_PASS}
     ports:
       - "5432:5432"
     volumes:

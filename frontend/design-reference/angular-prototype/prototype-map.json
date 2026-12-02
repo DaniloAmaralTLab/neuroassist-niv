@@ -37,7 +37,7 @@
       "ngRoute": "/home",
       "sourceTs": "apps/neuroassist-niv-web/src/app/screens/home/home.component.ts",
       "wireframeRef": "§5.1–5.5",
-      "objective": "Answer, within 2 seconds of reading, \"Is Márcio okay?\" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.",
+      "objective": "Answer, within 2 seconds of reading, \"Is Mike okay?\" — the product's central question (Principle 2.1). Also shows the edge device status without requiring extra navigation (Principle 2.6), covering flow 4.6.",
       "componentes": [
         "StatusCard (large icon + state text + timestamp)",
         "DeviceStatusBadge (online/offline + last sync) — also present in the Topbar (3.2.B)",
@@ -54,7 +54,7 @@
       "ngRoute": "/alarm",
       "sourceTs": "apps/neuroassist-niv-web/src/app/screens/alarm/alarm.component.ts",
       "wireframeRef": "§5.1–5.5",
-      "objective": "Be absolutely unmistakable at the moment Márcio needs help (Principle 2.2) and require explicit human confirmation before returning to the normal state (Principle 2.3). Covers flow 4.2 (the product's parent flow). *(Amendment 1)* This screen is **exclusive to `emergency` urgency commands** of the",
+      "objective": "Be absolutely unmistakable at the moment Mike needs help (Principle 2.2) and require explicit human confirmation before returning to the normal state (Principle 2.3). Covers flow 4.2 (the product's parent flow). *(Amendment 1)* This screen is **exclusive to `emergency` urgency commands** of the",
       "componentes": [
         "AlarmOverlay (full-bleed, `--color-alarm` color, replaces any active screen)",
         "Event timestamp",
@@ -88,7 +88,7 @@
       "ngRoute": "/calibration",
       "sourceTs": "apps/neuroassist-niv-web/src/app/screens/calibration/calibration.component.ts",
       "wireframeRef": "§5.1–5.5",
-      "objective": "Allow a non-technical person to manage Márcio's **command catalog** (add, edit, remove) and calibrate each command independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from \"1 gesture\" to \"N commands, each with its own cal",
+      "objective": "Allow a non-technical person to manage Mike's **command catalog** (add, edit, remove) and calibrate each command independently — gesture, sensitivity and urgency level (Principle 2.4). Covers flow 4.3, now extended from \"1 gesture\" to \"N commands, each with its own cal",
       "componentes": [
         "CommandList *(new)* — lists the catalog, each item shows label, urgency badge (`--color-alarm` color for emergency, neutral color for routine), gesture (1 or 2 primitives) and sensitivity; action to open the editor or remove",
         "CommandEditor *(new)* — form for the individual command, reuses the fields below; opens for \"New command\" or for editing an existing one",
@@ -110,7 +110,7 @@
       "ngRoute": "/onboarding",
       "sourceTs": "apps/neuroassist-niv-web/src/app/screens/onboarding/onboarding.component.ts",
       "wireframeRef": "§5.1–5.5",
-      "objective": "Initial registration of the tenant, patient and edge device pairing — carried out once by Danilo Amaral (technical lead), not by the caregiver day to day. Covers flow 4.5.",
+      "objective": "Initial registration of the tenant, patient and edge device pairing — carried out once by Mike (technical lead), not by the caregiver day to day. Covers flow 4.5.",
       "componentes": [
         "Step wizard (tenant → patient → device → first command → invitation)",
         "DevicePairingStatus (pairing-in-progress indicator)",

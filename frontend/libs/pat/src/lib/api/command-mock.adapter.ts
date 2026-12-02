@@ -30,18 +30,18 @@ function resolveGT(id: string): GestureTypePrimitive {
 
 const MOCK_COMMANDS: CommandWire[] = [
   {
-    id: 'cmd-help', patientId: 'pat-marcio', label: 'Help', urgency: 'emergency',
+    id: 'cmd-help', patientId: 'pat-mike', label: 'Help', urgency: 'emergency',
     sensitivity: 'medium', primaryPrimitive: resolveGT('tg-eyebrow'),
     secondaryPrimitive: null, minGestureTimeMs: 400, maxGestureTimeMs: 1500, status: 'active',
   },
   {
-    id: 'cmd-water', patientId: 'pat-marcio', label: 'Water', urgency: 'routine',
+    id: 'cmd-water', patientId: 'pat-mike', label: 'Water', urgency: 'routine',
     sensitivity: 'high', primaryPrimitive: resolveGT('tg-eyebrow'),
     secondaryPrimitive: resolveGT('tg-blink-double'),
     minGestureTimeMs: 400, maxGestureTimeMs: 1800, status: 'active',
   },
   {
-    id: 'cmd-frog', patientId: 'pat-marcio', label: 'Frog', urgency: 'routine',
+    id: 'cmd-frog', patientId: 'pat-mike', label: 'Frog', urgency: 'routine',
     sensitivity: 'medium', primaryPrimitive: resolveGT('tg-blink-fast'),
     secondaryPrimitive: resolveGT('tg-blink-slow'),
     minGestureTimeMs: 400, maxGestureTimeMs: 1800, status: 'active',

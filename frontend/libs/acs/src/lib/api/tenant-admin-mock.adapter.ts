@@ -4,7 +4,7 @@ import { TenantAdminPort, TenantWire, OnboardTenantRequest } from './tenant-admi
 
 // Seed data from design-reference/shared/mock-data.ts (tenants).
 const MOCK_TENANTS: TenantWire[] = [
-  { id: 'tenant-family-amaral', type: 'family', name: 'Amaral Family' },
+  { id: 'tenant-family-mike', type: 'family', name: 'Mike's family' },
 ];
 
 @Injectable()

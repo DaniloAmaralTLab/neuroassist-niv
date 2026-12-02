@@ -7,12 +7,12 @@ import { PatientPort, PatientWire, RegisterPatientRequest, PatientStatus } from 
 
 const MOCK_PATIENTS: PatientWire[] = [
   {
-    id: 'pat-marcio',
-    tenantId: 'tenant-family-amaral',
-    label: 'Márcio Amaral',
-    deviceId: 'edge-marcio-01',
+    id: 'pat-mike',
+    tenantId: 'tenant-family-mike',
+    label: 'Mike',
+    deviceId: 'edge-mike-01',
     status: 'active',
-    createdBy: 'cg-jamilly',
+    createdBy: 'cg-mike',
     createdAt: '2026-07-27T00:00:00Z',
   },
 ];
@@ -35,11 +35,11 @@ export class PatientMockAdapter implements PatientPort {
   register(req: RegisterPatientRequest): Observable<PatientWire> {
     const newPatient: PatientWire = {
       id: `pat-${Date.now()}`,
-      tenantId: 'tenant-family-amaral',
+      tenantId: 'tenant-family-mike',
       label: req.label,
       deviceId: req.deviceId ?? null,
       status: 'active',
-      createdBy: 'cg-jamilly',
+      createdBy: 'cg-mike',
       createdAt: new Date().toISOString(),
     };
     this.patients = [...this.patients, newPatient];

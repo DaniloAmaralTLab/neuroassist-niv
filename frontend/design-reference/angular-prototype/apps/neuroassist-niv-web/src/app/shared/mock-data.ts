@@ -8,27 +8,27 @@
 
 import { Patient, EdgeDevice, Command, Event, GestureType, Tenant, Caregiver, SpeechTreeNode, PatientSession } from './data-model';
 
-// Tenant and Caregiver used to exist only as loose ids (e.g. 'tenant-family-amaral' in
-// Patient.tenantId, 'cg-jamilly' in Event.confirmedBy) with no matching collection —
+// Tenant and Caregiver used to exist only as loose ids (e.g. 'tenant-family-mike' in
+// Patient.tenantId, 'cg-mike' in Event.confirmedBy) with no matching collection —
 // nothing resolved the id to a real record. Added for consistency across screens.
 export const tenants: Tenant[] = [
-  { id: 'tenant-family-amaral', name: 'Amaral Family', type: 'family' }
+  { id: 'tenant-family-mike', name: 'Mike's family', type: 'family' }
 ];
 
 export const caregivers: Caregiver[] = [
-  { id: 'cg-jamilly', tenantId: 'tenant-family-amaral', name: 'Jamilly Amaral', email: 'jamilly.amaral@example.com', role: 'caregiver' }
+  { id: 'cg-mike', tenantId: 'tenant-family-mike', name: 'Mike', email: 'mike@example.com', role: 'caregiver' }
 ];
 
 export const patients: Patient[] = [
-  { id: 'pat-marcio', tenantId: 'tenant-family-amaral', name: 'Márcio Amaral', device: 'edge-marcio-01' }
+  { id: 'pat-mike', tenantId: 'tenant-family-mike', name: 'Mike', device: 'edge-mike-01' }
 ];
 
 export const devices: EdgeDevice[] = [
-  { id: 'edge-marcio-01', patientId: 'pat-marcio', status: 'online', lastSyncAt: '2026-07-27T17:40:00', version: '1.4.2' },
+  { id: 'edge-mike-01', patientId: 'pat-mike', status: 'online', lastSyncAt: '2026-07-27T17:40:00', version: '1.4.2' },
   // Amendment 3 (2026-08-30) — the patient's mobile phone as a second "station" (ADR-014), distinct
   // from the fixed edge device above. Same device-identity pattern (edge.device),
   // restricted to Android/Chromium (constraint PLAT-001).
-  { id: 'edge-marcio-phone', patientId: 'pat-marcio', status: 'online', lastSyncAt: '2026-08-30T09:05:00', version: '1.4.2' }
+  { id: 'edge-mike-phone', patientId: 'pat-mike', status: 'online', lastSyncAt: '2026-08-30T09:05:00', version: '1.4.2' }
 ];
 
 // Extensible gesture-type catalog (Amendment 2) — initial seed, not a ceiling.
@@ -44,9 +44,9 @@ export const gestureTypes: GestureType[] = [
 ];
 
 export const commands: Command[] = [
-  { id: 'cmd-help', patientId: 'pat-marcio', label: 'Help', urgency: 'emergency', primaryPrimitive: 'tg-eyebrow', secondaryPrimitive: null, sensitivity: 'medium', minGestureDurationMs: 400, maxGestureDurationMs: 1500 },
-  { id: 'cmd-water', patientId: 'pat-marcio', label: 'Water', urgency: 'routine', primaryPrimitive: 'tg-eyebrow', secondaryPrimitive: 'tg-blink-double', sensitivity: 'high', minGestureDurationMs: 400, maxGestureDurationMs: 1800 },
-  { id: 'cmd-frog', patientId: 'pat-marcio', label: 'Frog', urgency: 'routine', primaryPrimitive: 'tg-blink-fast', secondaryPrimitive: 'tg-blink-slow', sensitivity: 'medium', minGestureDurationMs: 400, maxGestureDurationMs: 1800 }
+  { id: 'cmd-help', patientId: 'pat-mike', label: 'Help', urgency: 'emergency', primaryPrimitive: 'tg-eyebrow', secondaryPrimitive: null, sensitivity: 'medium', minGestureDurationMs: 400, maxGestureDurationMs: 1500 },
+  { id: 'cmd-water', patientId: 'pat-mike', label: 'Water', urgency: 'routine', primaryPrimitive: 'tg-eyebrow', secondaryPrimitive: 'tg-blink-double', sensitivity: 'high', minGestureDurationMs: 400, maxGestureDurationMs: 1800 },
+  { id: 'cmd-frog', patientId: 'pat-mike', label: 'Frog', urgency: 'routine', primaryPrimitive: 'tg-blink-fast', secondaryPrimitive: 'tg-blink-slow', sensitivity: 'medium', minGestureDurationMs: 400, maxGestureDurationMs: 1800 }
 ];
 
 // Single events collection (there is no separate "active_event" anymore — Event is a single
@@ -55,15 +55,15 @@ export const commands: Command[] = [
 // collection). evt-009 is that pending event — when confirmed on the Alarm screen, the record
 // already exists here and shows up in History normally, with no manual sync needed.
 export const events: Event[] = [
-  { id: 'evt-001', patientId: 'pat-marcio', command: 'cmd-help', timestamp: '2026-07-20T08:05:00', confirmedAt: '2026-07-20T08:06:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-002', patientId: 'pat-marcio', command: 'cmd-water', timestamp: '2026-07-21T12:40:00', confirmedAt: '2026-07-21T12:41:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-003', patientId: 'pat-marcio', command: 'cmd-frog', timestamp: '2026-07-22T19:15:00', confirmedAt: '2026-07-22T19:17:00', confirmedBy: 'cg-jamilly', feedback: 'false_positive' },
-  { id: 'evt-004', patientId: 'pat-marcio', command: 'cmd-help', timestamp: '2026-07-23T07:50:00', confirmedAt: '2026-07-23T07:51:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-005', patientId: 'pat-marcio', command: 'cmd-water', timestamp: '2026-07-24T15:22:00', confirmedAt: '2026-07-24T15:23:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-006', patientId: 'pat-marcio', command: 'cmd-frog', timestamp: '2026-07-25T09:03:00', confirmedAt: null, confirmedBy: '', feedback: 'false_positive' },
-  { id: 'evt-007', patientId: 'pat-marcio', command: 'cmd-water', timestamp: '2026-07-26T20:11:00', confirmedAt: '2026-07-26T20:12:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-008', patientId: 'pat-marcio', command: 'cmd-help', timestamp: '2026-07-27T08:12:00', confirmedAt: '2026-07-27T08:13:00', confirmedBy: 'cg-jamilly', feedback: 'real' },
-  { id: 'evt-009', patientId: 'pat-marcio', command: 'cmd-help', timestamp: '2026-07-27T14:32:00', confirmedAt: null, confirmedBy: '', feedback: 'not_evaluated' }
+  { id: 'evt-001', patientId: 'pat-mike', command: 'cmd-help', timestamp: '2026-07-20T08:05:00', confirmedAt: '2026-07-20T08:06:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-002', patientId: 'pat-mike', command: 'cmd-water', timestamp: '2026-07-21T12:40:00', confirmedAt: '2026-07-21T12:41:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-003', patientId: 'pat-mike', command: 'cmd-frog', timestamp: '2026-07-22T19:15:00', confirmedAt: '2026-07-22T19:17:00', confirmedBy: 'cg-mike', feedback: 'false_positive' },
+  { id: 'evt-004', patientId: 'pat-mike', command: 'cmd-help', timestamp: '2026-07-23T07:50:00', confirmedAt: '2026-07-23T07:51:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-005', patientId: 'pat-mike', command: 'cmd-water', timestamp: '2026-07-24T15:22:00', confirmedAt: '2026-07-24T15:23:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-006', patientId: 'pat-mike', command: 'cmd-frog', timestamp: '2026-07-25T09:03:00', confirmedAt: null, confirmedBy: '', feedback: 'false_positive' },
+  { id: 'evt-007', patientId: 'pat-mike', command: 'cmd-water', timestamp: '2026-07-26T20:11:00', confirmedAt: '2026-07-26T20:12:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-008', patientId: 'pat-mike', command: 'cmd-help', timestamp: '2026-07-27T08:12:00', confirmedAt: '2026-07-27T08:13:00', confirmedBy: 'cg-mike', feedback: 'real' },
+  { id: 'evt-009', patientId: 'pat-mike', command: 'cmd-help', timestamp: '2026-07-27T14:32:00', confirmedAt: null, confirmedBy: '', feedback: 'not_evaluated' }
 ];
 
 // =============================================================================
@@ -80,46 +80,46 @@ function contentActive(en: string): SpeechTreeNode['content'] {
   };
 }
 
-// Small example tree for Márcio Amaral: 3 categories, 2-3 phrases each.
+// Small example tree for Mike: 3 categories, 2-3 phrases each.
 // engineFeatureRef on leaf nodes illustrates the optional gesture → node mapping (ADR-013 §Complementary
 // decision) — reuses the same GestureType vocabulary used in Command, with no mapping table
 // of its own for CONV. content keyed by locale — Amendment 4 (ADR-018) — the seed nodes below
 // are born "active" (illustrative migration; not real behavior of the TRAINING
 // pipeline, which always goes through Dual Authorization, see the proposed nodes below).
 export const speechTreeNodes: SpeechTreeNode[] = [
-  { id: 'node-cat-comfort', patientId: 'pat-marcio', parentId: null, type: 'category', content: contentActive('Comfort'), order: 1, engineFeatureRef: null, proposedByTraining: false },
-  { id: 'node-phrase-water', patientId: 'pat-marcio', parentId: 'node-cat-comfort', type: 'phrase', content: contentActive('I want water'), order: 1, engineFeatureRef: 'tg-eyebrow', proposedByTraining: false },
-  { id: 'node-phrase-reposition', patientId: 'pat-marcio', parentId: 'node-cat-comfort', type: 'phrase', content: contentActive('I want to reposition'), order: 2, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-cat-comfort', patientId: 'pat-mike', parentId: null, type: 'category', content: contentActive('Comfort'), order: 1, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-phrase-water', patientId: 'pat-mike', parentId: 'node-cat-comfort', type: 'phrase', content: contentActive('I want water'), order: 1, engineFeatureRef: 'tg-eyebrow', proposedByTraining: false },
+  { id: 'node-phrase-reposition', patientId: 'pat-mike', parentId: 'node-cat-comfort', type: 'phrase', content: contentActive('I want to reposition'), order: 2, engineFeatureRef: null, proposedByTraining: false },
 
-  { id: 'node-cat-conversation', patientId: 'pat-marcio', parentId: null, type: 'category', content: contentActive('Talk'), order: 2, engineFeatureRef: null, proposedByTraining: false },
-  { id: 'node-phrase-hi', patientId: 'pat-marcio', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive('Hi, how are you?'), order: 1, engineFeatureRef: null, proposedByTraining: false },
-  { id: 'node-phrase-thanks', patientId: 'pat-marcio', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive('Thank you'), order: 2, engineFeatureRef: null, proposedByTraining: false },
-  { id: 'node-phrase-tired', patientId: 'pat-marcio', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive("I'm tired"), order: 3, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-cat-conversation', patientId: 'pat-mike', parentId: null, type: 'category', content: contentActive('Talk'), order: 2, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-phrase-hi', patientId: 'pat-mike', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive('Hi, how are you?'), order: 1, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-phrase-thanks', patientId: 'pat-mike', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive('Thank you'), order: 2, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-phrase-tired', patientId: 'pat-mike', parentId: 'node-cat-conversation', type: 'phrase', content: contentActive("I'm tired"), order: 3, engineFeatureRef: null, proposedByTraining: false },
 
-  { id: 'node-cat-help', patientId: 'pat-marcio', parentId: null, type: 'category', content: contentActive('I need help'), order: 3, engineFeatureRef: null, proposedByTraining: false },
-  { id: 'node-phrase-help-now', patientId: 'pat-marcio', parentId: 'node-cat-help', type: 'phrase', content: contentActive('I need help now'), order: 1, engineFeatureRef: 'tg-eyebrow', proposedByTraining: false },
-  { id: 'node-phrase-not-urgent', patientId: 'pat-marcio', parentId: 'node-cat-help', type: 'phrase', content: contentActive('It can wait a bit'), order: 2, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-cat-help', patientId: 'pat-mike', parentId: null, type: 'category', content: contentActive('I need help'), order: 3, engineFeatureRef: null, proposedByTraining: false },
+  { id: 'node-phrase-help-now', patientId: 'pat-mike', parentId: 'node-cat-help', type: 'phrase', content: contentActive('I need help now'), order: 1, engineFeatureRef: 'tg-eyebrow', proposedByTraining: false },
+  { id: 'node-phrase-not-urgent', patientId: 'pat-mike', parentId: 'node-cat-help', type: 'phrase', content: contentActive('It can wait a bit'), order: 2, engineFeatureRef: null, proposedByTraining: false },
 
   // Proposals from the TRAINING phase (Amendment 4, ADR-016) — illustrate the Dual
   // Authorization states used on Screens 08/09: pending on both sides, and approved only by the
   // caregiver (ready for the patient's Screen 09).
   {
-    id: 'node-phrase-water-ice', patientId: 'pat-marcio', parentId: 'node-cat-comfort', type: 'phrase', order: 3, engineFeatureRef: null, proposedByTraining: true,
+    id: 'node-phrase-water-ice', patientId: 'pat-mike', parentId: 'node-cat-comfort', type: 'phrase', order: 3, engineFeatureRef: null, proposedByTraining: true,
     content: {
       en: { text: 'I want water with ice', audioRef: null, caregiverConfirmed: true, patientConfirmed: false },
     },
   },
   {
-    id: 'node-phrase-call-danilo', patientId: 'pat-marcio', parentId: 'node-cat-conversation', type: 'phrase', order: 4, engineFeatureRef: null, proposedByTraining: true,
+    id: 'node-phrase-call-mike', patientId: 'pat-mike', parentId: 'node-cat-conversation', type: 'phrase', order: 4, engineFeatureRef: null, proposedByTraining: true,
     content: {
-      en: { text: 'Call Danilo', audioRef: null, caregiverConfirmed: false, patientConfirmed: false },
+      en: { text: 'Call Mike', audioRef: null, caregiverConfirmed: false, patientConfirmed: false },
     },
   },
 ];
 
-// One active session (Márcio's mobile phone, provisioned by Jamilly) illustrating the
+// One active session (Mike's mobile phone, provisioned by Mike) illustrating the
 // "active" state and the audit trail — no revoked session yet, to exercise the
 // prototype's majority case (Screen 07, ActiveSessionsList).
 export const patientSessions: PatientSession[] = [
-  { id: 'sess-marcio-phone', patientId: 'pat-marcio', provisionedBy: 'cg-jamilly', deviceId: 'edge-marcio-phone', status: 'active', provisionedAt: '2026-08-30T09:00:00', revokedAt: null, revokedBy: null },
+  { id: 'sess-mike-phone', patientId: 'pat-mike', provisionedBy: 'cg-mike', deviceId: 'edge-mike-phone', status: 'active', provisionedAt: '2026-08-30T09:00:00', revokedAt: null, revokedBy: null },
 ];

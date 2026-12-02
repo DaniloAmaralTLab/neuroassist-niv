@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // EDGE e2e — device-status-badge.feature
 // Badge: online (success), offline (amber warning, never alarm), unavailable (neutral).
 
-const PATIENT_ID = 'pat-marcio';
+const PATIENT_ID = 'pat-mike';
 const DEVICE_ROUTE = `/patients/${PATIENT_ID}/device`;
 
 test.describe('EDGE — DeviceStatusBadge', () => {

@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: evnt_dev
       POSTGRES_USER: evnt
-      POSTGRES_PASSWORD: evnt_dev_pass
+      POSTGRES_PASSWORD: ${DB_PASS:?set DB_PASS}
     ports:
       - "5432:5432"
     volumes:
