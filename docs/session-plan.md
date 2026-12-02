@@ -39,6 +39,8 @@ rather than as `<MODULE>-NNN` issues until their issues are written.
 
 - Regenerate the V1 migrations into their Flyway blocks (INT-MIG-001..004).
 - Decide the Patient-Mode host (G1).
+- Replace Kafka with a PostgreSQL outbox and drop Elasticsearch ([desktop-runtime.md](desktop-runtime.md)).
+- Rewrite EVNT-018 and EVNT-021 for the recording notification fake ([caregiver-alerts.md](caregiver-alerts.md)).
 - Install the frontend dependencies so the Angular and Playwright gates can run.
 
 ## Each session

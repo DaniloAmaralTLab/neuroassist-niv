@@ -1,60 +1,23 @@
-# ADR-002 — AI embedded in the edge device, not a dedicated cloud service
+# ADR-002 — Gesture detection runs on the patient station, as a hand-written algorithm
 
-> **Date:** 2026-07-27
-> **Status:** draft (BA)
-> **Decider:** Danilo Amaral (technical lead)
-
----
+> **Date:** 2026-07-27. **Rewritten:** 2026-12-02.
+> **Status:** accepted (rewritten). The earlier text ("AI embedded on the edge") is withdrawn.
 
 ## Context
 
-Many framework projects run AI as a dedicated service on the cloud backend. In this product, gesture detection (computer vision) must run locally on the patient's device — there is no AI call to the backend.
-
----
-
-## Options considered
-
-### Option 1 — AI 100% embedded on the edge (local GestureDetectionEngine)
-
-- **Advantages:**
-  - No video leaves the device (privacy)
-  - Works offline (the alarm does not depend on the internet)
-  - Low latency (no network round trip)
-- **Disadvantages:**
-  - Model updates require a deploy on the edge device itself, not centralized
-  - No easy reuse of shared AI infrastructure across patients
-- **Cost:** medium — requires packaging the detection engine to run locally
-
-### Option 2 — AI as a dedicated cloud service, receiving a video stream
-
-- **Advantages:**
-  - Easier to update the model centrally
-- **Disadvantages:**
-  - Violates TECH-002 (no video may leave the edge)
-  - Increases latency (network round trip)
-  - Depends on connectivity — violates OPS-001 (the alarm must work offline)
-- **Cost:** high — would violate two non-negotiable constraints
-
----
+Gesture detection must run on the patient's own computer, with no call to any server for
+recognition. The earlier version of this ADR framed it as "AI on the edge". The project rules
+exclude trained or pretrained models, so that framing no longer holds.
 
 ## Decision
 
-Chosen: **AI embedded on the edge (Option 1).**.
+Detection runs on the patient station as an algorithm written in this project, on pixels:
+normalized cross-correlation tracking, an edge-energy and frame-difference closure signal, and a
+timing state machine. No trained or pretrained model and no pretrained vision library is used.
+Design: [docs/detection-algorithm.md](../../docs/detection-algorithm.md). Scope:
+[docs/gesture-detection-scope.md](../../docs/gesture-detection-scope.md).
 
----
+## Consequences
 
-## Rationale
-
-TECH-002 and OPS-001 are non-negotiable; Option 2 would directly violate both.
-
----
-
-## How to reverse if the decision proves wrong
-
-Migrating to cloud AI would require relaxing TECH-002 and OPS-001 — a change in product scope and privacy, not just a technical one.
-
----
-
-## Signals that it is wrong
-
-- Edge device without enough computing capacity to run the model locally while meeting TECH-003 (<200ms)
+- The backend never sees video; GEST is only a registry of gesture types and detector versions.
+- Detection quality is measured on synthetic video, not claimed for real faces.
