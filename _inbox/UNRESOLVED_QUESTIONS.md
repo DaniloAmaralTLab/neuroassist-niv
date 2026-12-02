@@ -1,6 +1,6 @@
 # Unresolved questions — discovery ingestion (D-073)
 
-> Source: `D:\01_Trabalho\Cybersoft\TechLab IA\techlab-ba\projects\neuroassist-niv`
+> Source: `..\techlab-ba\projects\neuroassist-niv`
 > Generated at: 2026-11-19T04:15:40Z
 
 The discovery ingestion populated `project-context.json` with the fields it could extract confidently. The items below need human input before running `/new-project P1`. Edit `project-context.json` directly, then proceed.

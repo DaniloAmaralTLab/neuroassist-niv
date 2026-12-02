@@ -17,16 +17,16 @@ Scenario: Tier 0 Web Push fires on emergency commit
   And an "EscalationAttempted" audit is recorded for event "e1" tier "0"
 
 Scenario: SMS fires only after the configured delay while still unconfirmed
-  Given caregiver "c1" has phone "+5511999990000" from ACS with consent
+  Given caregiver "c1" has phone "+15555550100" from ACS with consent
   And emergency event "e1" for patient "p1" has been unconfirmed for "30" s
   When the escalation sweep runs
-  Then a Tier 1 "sms" attempt to "+5511999990000" is recorded with status "sent"
+  Then a Tier 1 "sms" attempt to "+15555550100" is recorded with status "sent"
 
 Scenario: Voice fires after the longer delay while still unconfirmed
-  Given caregiver "c1" has phone "+5511999990000" from ACS with consent
+  Given caregiver "c1" has phone "+15555550100" from ACS with consent
   And emergency event "e1" for patient "p1" has been unconfirmed for "90" s
   When the escalation sweep runs
-  Then a Tier 2 "voice" attempt to "+5511999990000" is recorded with status "sent"
+  Then a Tier 2 "voice" attempt to "+15555550100" is recorded with status "sent"
 
 Scenario: Confirmation stops escalation immediately
   Given emergency event "e1" for patient "p1" has been unconfirmed for "30" s
@@ -35,7 +35,7 @@ Scenario: Confirmation stops escalation immediately
   Then no Tier 2 "voice" attempt is recorded for event "e1"
 
 Scenario: Provider failure records a failed attempt and advances to the next tier
-  Given caregiver "c1" has phone "+5511999990000" from ACS with consent
+  Given caregiver "c1" has phone "+15555550100" from ACS with consent
   And the SMS provider fails for event "e1"
   And emergency event "e1" for patient "p1" has been unconfirmed for "30" s
   When the escalation sweep runs
@@ -52,10 +52,10 @@ Scenario: Missing caregiver phone fails SMS/voice but Web Push still applies
   And a Tier 1 "sms" attempt is recorded with status "failed" and reason "no-contact"
 
 Scenario: A tier is never attempted twice for the same event and target (idempotency)
-  Given caregiver "c1" has phone "+5511999990000" from ACS with consent
-  And a Tier 1 "sms" attempt to "+5511999990000" for event "e1" already exists
+  Given caregiver "c1" has phone "+15555550100" from ACS with consent
+  And a Tier 1 "sms" attempt to "+15555550100" for event "e1" already exists
   When the escalation sweep runs again for event "e1"
-  Then no second Tier 1 "sms" attempt to "+5511999990000" is recorded for event "e1"
+  Then no second Tier 1 "sms" attempt to "+15555550100" is recorded for event "e1"
 
 Scenario Outline: Each tier targets every linked caregiver at its due time
   Given caregivers "c1" and "c2" are linked to patient "p1"
