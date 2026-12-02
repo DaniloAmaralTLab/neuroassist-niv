@@ -2,38 +2,43 @@
 
 How the implementation layer is split into coding sessions. Each session is one module (or
 one slice), ends with passing tests and a commit, and can be explained on its own.
-Status: proposed, revisable. Date: 2026-11-22.
+Status: proposed, revisable. Date: 2026-11-22. Revised: 2026-12-02 (detector, synthetic video and
+fail-safe added; TRN removed).
 
 Rule for every session: the controllers are stubs today, so a session is done only when its
 real behaviour is covered by a test, not when the generated BDD is green.
 
 ## Order
 
-The safety path comes first, because the success bar (see [success-bar.md](success-bar.md))
-needs it, and it is the part that matters most to the patient.
+The hard core (detection and fail-safe) and the alarm path come first, because the success bar
+(see [success-bar.md](success-bar.md)) needs them and they matter most to the patient.
 
 | # | Session | Delivers | Needs |
 |---|---|---|---|
-| 1 | ACS | Login, tokens, JWKS, permissions | Fixes INT-GWY-001/002 (issuer and JWKS) |
-| 2 | PAT | Patients, commands, caregiver links | ACS |
-| 3 | EDGE | Station pairing, frame input from a recorded file | ACS |
-| 4 | GEST | Gesture registry and the double-blink rule | EDGE |
-| 5 | EVNT | `HELP_REQUESTED` alarm, confirm, lapse notice | GEST, PAT |
-| 6 | HIST | Audit trail (`AlarmConfirmed` and others) | EVNT |
-| 7 | GWY | One entry point, JWT check, tenant strip | ACS, EDGE JWKS |
-| 8 | DASH | Caregiver screen, polling every 3 s | EVNT, HIST |
-| 9 | E2E | The single Playwright scenario | Sessions 1 to 8 |
-| 10 | CONV | Conversation tree for the patient | PAT |
-| 11 | TRN | Training and proposals, with fake providers | CONV, ACS |
+| 1 | SYN | Synthetic video generator with ground truth | -- |
+| 2 | DET | Hand-written detector and its benchmark ([detection-algorithm.md](detection-algorithm.md)) | SYN |
+| 3 | ACS | Login, tokens, JWKS, permissions | Fixes INT-GWY-001/002 (issuer and JWKS) |
+| 4 | PAT | Patients, commands, caregiver links | ACS |
+| 5 | EDGE | Station pairing, heartbeat intake, watchdog ([fail-safe.md](fail-safe.md)) | ACS, DET |
+| 6 | GEST | Gesture and detector-version registry | EDGE |
+| 7 | EVNT | `HELP_REQUESTED` and `SYSTEM_FAULT` alarms, confirm, lapse notice | GEST, PAT |
+| 8 | HIST | Audit trail (`AlarmConfirmed` and others) | EVNT |
+| 9 | GWY | One entry point, JWT check, tenant strip | ACS, EDGE JWKS |
+| 10 | DASH | Caregiver screen, polling every 3 s, `BEDSIDE OFFLINE` check | EVNT, HIST |
+| 11 | E2E | Playwright scenario, fault-injection suite, one success-bar command | Sessions 1 to 10 |
+| 12 | CONV | Caregiver-written conversation tree, text and prerecorded audio | PAT |
 
-Sessions 1 to 9 are the minimum for the success bar. Sessions 10 and 11 are extra and can be
-cut without breaking it.
+Sessions 1 to 11 are the minimum for the success bar. Session 12 is extra and can be cut without
+breaking it. TRN (AI-assisted authoring) is out of scope (see
+[offline-providers.md](offline-providers.md)).
+
+SYN and DET are frontend/tooling work outside the backend modules, so they are tracked here
+rather than as `<MODULE>-NNN` issues until their issues are written.
 
 ## Before session 1
 
 - Regenerate the V1 migrations into their Flyway blocks (INT-MIG-001..004).
 - Decide the Patient-Mode host (G1).
-- Build the first fake adapters from [offline-providers.md](offline-providers.md).
 - Install the frontend dependencies so the Angular and Playwright gates can run.
 
 ## Each session
