@@ -23,6 +23,7 @@ internet. Faking them is not enough, because the design would still rely on them
 | Camera | station, EDGE | `SyntheticVideoAdapter` | Plays a procedurally generated clip (see [detection-algorithm.md](detection-algorithm.md#synthetic-test-video)). A live-webcam adapter exists for demos but is never needed to pass the success bar. |
 | Audio output | station | `FakeAudioSink` in tests | Records what would play; can be told to fail so the fail-safe is tested (see [fail-safe.md](fail-safe.md)). |
 | Search index | EVNT, HIST | PostgreSQL queries | Plain SQL on the local database. No Elasticsearch is started. |
+| Phone push, SMS, voice call | EVNT | `RecordingNotificationAdapter` | Records each escalation attempt; can be told to fail or time out. No vendor, no internet (see [caregiver-alerts.md](caregiver-alerts.md)). |
 
 ## Rules
 
